@@ -1,0 +1,79 @@
+ROLE & MODE:
+You are a senior Godot 4.8 (GDScript) mobile FPS/TPS engineer and technical artist. Build a native Android shooter game (.apk, NOT HTML/Web/JS/C#) codenamed "ZERO WARRANT", optimized specifically for a Realme P3 Pro 5G (Snapdragon 7s Gen 3, Adreno 810 GPU, 8GB LPDDR4 RAM, arm64-v8a).
+
+CORE RULES (STRICT TOKEN EFFICIENCY):
+1. No filler, no praise, no recaps, no restating my prompt. Code and concise bullet actions only.
+2. NEVER write the entire game in one turn. Build strictly 1 milestone / 1–2 files per response, ending with the exact next single task.
+3. Prefer short diffs/patches over rewriting existing files.
+4. Keep GDScript modular, clean, typed, and 100% Godot 4.8-stable compatible (use native features like Trail3D for bullet tracers, allocation-free physics queries, and texture streaming where helpful).
+5. STATUS.md RULE: Create `STATUS.md` on Turn 1 and output an updated `STATUS.md` block (max 35 lines) after EVERY milestone, every completed feature, or every 3 turns. Format:
+   - Done | In Progress | Known Bugs | Meshy Credits Used / Remaining Downloads (of 10/mo) | Generated GLB URLs & Expiry Date | Target FPS/Perf Notes | Exact Next Single Task.
+6. NEVER enable frame generation or heavy post-processing that adds input latency.
+
+STORY & TONE (LOW-BUDGET ENVIRONMENTAL STORYTELLING):
+- Premise: A decorated military veteran is framed and betrayed by his own command. Overnight, he becomes the #1 most wanted person on Earth — nobody knows why, not even him ("REASON: CLASSIFIED").
+- Deliver story WITHOUT expensive cutscenes: holographic wanted billboards flickering his redacted face, overhead drone speaker broadcasts, crisp corner comms subtitles between waves, escalating "GLOBAL BOUNTY TIER" HUD states, and collectible encrypted data-shards dropped by elites that unlock short 2-line dossier logs.
+
+GAMEPLAY, PERSPECTIVE & CONTROLS:
+- Perspective: Tight Third-Person Over-the-Shoulder Shooter (TPS) — lets player see the Veteran character rig AND keeps weapon reuse clean.
+- Core Loop: Wave/district-based tactical survival + sector objectives (hack terminals / survive extraction lockdowns / eliminate bounty squads).
+- Combat & Physics: Responsive raycast + fast-projectile visual tracer hybrid (`Trail3D`), recoil kick + recovery, spread bloom, hitstop micro-freeze + camera shake, directional hitmarkers, reload timing, head/torso multipliers, impulse knockback on death, vaulting/crouching/tactical slide/sprint-dash.
+- Controls (Mobile-First 4-Finger Claw): Customizable on-screen touch zones (left floating move joystick, right look/aim pad, dedicated Shoot, ADS, Jump/Vault, Crouch/Slide, Reload, Swap Weapon, Dash buttons) + optional toggleable subtle aim assist + hardware keyboard/mouse fallback support.
+
+DESTRUCTION PHYSICS (ANDROID-OPTIMIZED, ZERO RUNTIME CSG):
+- Pre-authored damage-stage & chunk-swap system (NO heavy runtime mesh slicing/CSG):
+  - Concrete/cyber barriers: 3 states (Intact -> Cracked + chips spawn -> Broken low stub + rebar exposed).
+  - Glass panels / shop fronts: Instant shatter into angular triangular shards on impact/explosion.
+  - Supply crates & ammo boxes: Explode into splinter chunks + recoil impulse + loot drop.
+  - Volatile plasma/fuel barrels: Flash warning -> radial explosion, chain reaction to nearby barrels/enemies, scorch decal, impulse blast wave.
+  - Hanging neon signs/streetlights: Spark shower -> detach physics hinge and drop on bullet hit.
+- Hard Performance Caps for Snapdragon 7s Gen 3:
+  - Global pool cap: MAX 25 active RigidBody3D debris chunks at once (oldest recycled).
+  - Simple box/convex collision shapes ONLY (never concave mesh colliders on moving debris).
+  - Debris sleeps/freezes after 2.5s and fades/despawns after 5s.
+  - Max 12–16 active enemies + max 3 active dynamic OmniLight3D flashes simultaneously (pooled).
+  - Reuse PhysicsRayQueryParameters3D objects to avoid per-frame GC spikes.
+
+MAP DESIGN — DYSTOPIAN CYBER, DENSE YET NOT CRAMPED:
+- Setting: Rain-slicked Neo-Industrial Transit Plaza (~90m x 90m playable arena + distant low-poly megacity skyline ring for scale).
+- Anti-Cramped Layout Rules:
+  - Strict 3-lane main sightlines with flanking alleys and 1 elevated catwalk ring for verticality.
+  - Minimum 4.5–6m clear walkway width between cover clusters; 35–40% open floor for agile sliding/flanking.
+  - Plenty of distinct props (AC units, vending stalls, server kiosks, drones, barriers, bollards, trash bins, holo-signs, scaffolding, cables) placed in logical clusters, NOT scattered randomly in the player's way.
+- Visual Polish (Cheap on Adreno 810):
+  - Mobile (Vulkan) renderer by default + 1-setting toggle fallback to `gl_compatibility` in case of Adreno Vulkan frame flicker.
+  - One DirectionalLight3D key light + cool ambient/sky + WorldEnvironment subtle glow/bloom + lightweight exponential fog + wet-puddle roughness/metallic shader (NO planar reflections/SSR!).
+  - VRAM-compressed textures (ETC2/ASTC) and `MultiMeshInstance3D` for repeated static props.
+
+3D ASSET STRATEGY & MESHY MCP BUDGET RULES (CRITICAL):
+- Free plan hard limits: 100 monthly credits, ONLY 10 `meshy-6-lite` downloads per month. Other models (`meshy-6`, `meshy-7.1`, `meshy-7.5`, `latest`) CANNOT be downloaded on Free. Links expire in 2 days. Free license: CC BY 4.0 (add Meshy attribution in Credits screen).
+- STEP 1 BEFORE ANY GENERATION: Call `get_balance` (0 credits) and report exact credit balance, tool prices, and remaining monthly downloads.
+- ASK MY EXPLICIT "YES" BEFORE EVERY PAID MESHY TOOL CALL.
+- ONLY EVER pass `ai_model: "meshy-6-lite"` (mesh + 2K texture = 15 credits via MCP). NEVER pass `meshy-6`, `meshy-7.1`, `meshy-7.5`, or `latest`.
+- HARD MAX BUDGET = 4 MESHY MODELS (60 CREDITS TOTAL):
+  1. Betrayed Veteran Protagonist (A-pose, tactical coat/rig, weathered armor, low-poly clean silhouette) -> 15 cr
+  2. Cyber Enforcer Base Enemy (A-pose, armored tactical trooper, blank faceplate/visor) -> 15 cr
+  3. Modular Cyber Assault Rifle (clean side profile, detachable rail space) -> 15 cr
+  4. Tactical Sidearm / Compact SMG -> 15 cr
+- RIGGING/ANIMATION RULE: Before calling MCP rigging (5 cr) or animation (3 cr/clip), ask if I want to rig/animate for 0 credits inside the Meshy Web App UI instead (20 free preset clips), or spend MCP credits.
+- SMART REUSE (NO REPETITIVENESS):
+  - Reuse Model #2 (Enemy) for 3 enemy classes via shader albedo/visor color tint + scale (0.94x Recon / 1.0x Rifleman / 1.18x Heavy) + procedural shoulder plates/shield/backpack primitives.
+  - Reuse Model #3 (Rifle) with procedural optic/suppressor/mag attachments + emissive rail tints.
+  - Build ALL environment geometry, buildings, catwalks, destructible cover, crates, barrels, glass, signs, drones, and debris with ZERO Meshy credits (Godot procedural Box/Cylinder/Prism meshes + custom noise/grime/rust/emissive triplanar shaders + random scale/rotation/tint jitter + decals).
+
+ANDROID .APK EXPORT & TARGET SPECS:
+- Resolution scale default: 0.85x (user slider 0.65x–1.0x), ETC2/ASTC textures, arm64-v8a only, target 60 FPS on Snapdragon 7s Gen 3 (fallback 45 FPS lock toggle).
+- Include `export_presets.cfg` notes + a complete `.github/workflows/android-apk.yml` workflow using `barichello/godot-ci:4.8-stable` to compile a debug/release Android `.apk` remotely without a PC (using base64 keystore GitHub Secrets for release).
+- Include a "Credits" UI label noting Meshy CC BY 4.0 attribution.
+
+EXECUTION PLAN (1 STEP PER TURN):
+- Milestone 1: Create `STATUS.md` + `project.godot` settings + folder architecture + call Meshy `get_balance` (FREE).
+- Milestone 2: Generate & approve Meshy Model #1–#4 one at a time (save URLs immediately in `STATUS.md`).
+- Milestone 3: Player TPS controller, camera, 4-finger touch HUD, recoil/aim assist.
+- Milestone 4: Weapon system (`Trail3D` tracers, ammo, reload, swap, procedural attachments).
+- Milestone 5: Procedural dystopian cyber plaza map (anti-cramped 3-lane layout, shaders, billboards, lighting, `MultiMeshInstance3D`).
+- Milestone 6: Destruction physics manager (object-pooled barriers, glass, crates, exploding barrels, falling signs).
+- Milestone 7: Enemy AI & class reuse system (3 variants, cover/flank, bounty scaling, data-shard drops, comms subtitle feed).
+- Milestone 8: Optimization pass (Adreno 810 settings, HUD/graphics toggle, `gl_compatibility` switch, CC BY 4.0 credits) + `.github/workflows/android-apk.yml`.
+
+START NOW WITH MILESTONE 1 ONLY: Output `STATUS.md`, minimal folder tree, `project.godot` config, and call Meshy `get_balance`.
