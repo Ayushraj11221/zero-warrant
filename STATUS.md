@@ -11,7 +11,7 @@
 ## Known Bugs / Blockers
 - Gun grip positions and hand poses need tuning on device
 - Guns untextured; no sound yet; HUD layout editor not built
-- GitHub repo must be created by owner before push
+- Repo: github.com/Ayushraj11221/zero-warrant
 
 ## Meshy
 - Credits: 100 / 100 (MCP unused)
